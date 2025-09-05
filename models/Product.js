@@ -41,7 +41,7 @@ const productSchema = new mongoose.Schema(
       enum: ["Stick", "Bowl", "Sandwich"],
     },
     stock: {
-      type: String,
+      type: Number,
       default: 0,
       min: [0, "Stock cannot be negative"],
     },

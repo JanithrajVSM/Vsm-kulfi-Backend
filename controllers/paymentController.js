@@ -131,7 +131,12 @@ for (const item of cartItems) {
       totalPrice: total,
     });
 
-    await newOrder.save();
+    const orderPlaced = await newOrder.save();
+    for (const item of orderItems) {
+      await Product.findByIdAndUpdate(item.product, {
+        $inc: { stock: -item.qty },
+      });
+    }
 
     // Step 5: Deduct product stock
     for (const item of orderItems) {

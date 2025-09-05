@@ -504,6 +504,12 @@ export const createCashOnDeliveryOrder = async (req, res) => {
 
     await newOrder.save();
 
+       for (const item of sanitizedItems) {
+         await Product.findByIdAndUpdate(item.product, {
+           $inc: { stock: -item.qty },
+         });
+       }
+
     return res.status(201).json({
       message: "Cash on Delivery order placed successfully",
       order: newOrder,
